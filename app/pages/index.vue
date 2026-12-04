@@ -1,28 +1,26 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+definePageMeta({
+  colorMode: 'light'
+})
 
-const businessData = {
-  longitude: 72.98088589999999,
-  input_id: "737f5e7b-5f04-456c-b76d-62a94f1809de",
-  link: "https://www.google.com/maps/place/Glamouron+Beauty+Lounge+By+Yusra/data=!4m7!3m6!1s0x38df954c90849c07:0x4f48260916db80c3!8m2!3d33.6432693!4d72.9808859!16s%2Fg%2F11fvnhkvdl!19sChIJB5yEkEyV3zgRw4DbFgkmSE8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1",
-  cid: "5712857947799519427",
+const business = {
   title: "Glamouron Beauty Lounge By Yusra",
-  categories: ["Beauty salon"],
   category: "Beauty salon",
+  categories: ["Beauty salon"],
   address: "ground floor, Glamouron Beauty Lounge By Yusra, Islamabad comforts, main nust road, H-13 Islamabad, 44000, Pakistan",
-  open_hours: {
-    Friday: ["11 AM–9 PM"],
-    Monday: ["11 AM–9 PM"],
-    Saturday: ["11 AM–9 PM"],
-    Sunday: ["11 AM–9 PM"],
-    Thursday: ["11 AM–9 PM"],
-    Tuesday: ["11 AM–9 PM"],
-    Wednesday: ["11 AM–9 PM"]
+  complete_address: {
+    borough: "H-13",
+    street: "ground floor, Islamabad comforts, main nust road",
+    city: "Islamabad",
+    postal_code: "44000",
+    state: "",
+    country: "PK"
   },
-  popular_times: {},
-  web_site: "",
+  latitude: 33.6432693,
+  longtitude: 72.98088589999999,
+  place_id: "ChIJB5yEkEyV3zgRw4DbFgkmSE8",
+  link: "https://www.google.com/maps/place/Glamouron+Beauty+Lounge+By+Yusra/data=!4m7!3m6!1s0x38df954c90849c07:0x4f48260916db80c3!8m2!3d33.6432693!4d72.9808859!16s%2Fg%2F11fvnhkvdl!19sChIJB5yEkEyV3zgRw4DbFgkmSE8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1",
   phone: "+92 332 5333328",
-  plus_code: "JXVJ+89 Islamabad, Pakistan",
   review_count: 346,
   review_rating: 4.8,
   reviews_per_rating: {
@@ -32,42 +30,17 @@ const businessData = {
     "4": 12,
     "5": 318
   },
-  latitude: 33.6432693,
-  longtitude: 72.98088589999999,
-  status: "",
-  description: "",
-  reviews_link: "",
   thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLewJRev9i15SNDMTaAC1sbk60b1mgqRHEtcSld2SOTSVd66VpY1rEdij7UXiRaZzfvtmTI145LQk8B9UzR5xIVnzWZx7Y81jvnX-oX7WAT0Zwc8kgYcug2j6CANNEgu0AV1UCCsA9DCjXEl=w408-h725-k-no",
   timezone: "Asia/Karachi",
-  price_range: "",
-  data_id: "0x38df954c90849c07:0x4f48260916db80c3",
-  street_view_url": "",
-  place_id: "ChIJB5yEkEyV3zgRw4DbFgkmSE8",
-  images: [],
-  reservations: null,
-  order_online: null,
-  menu: { link: "", source: "" },
-  owner: {
-    id: "117292218870607940958",
-    name: "Glamouron Beauty Lounge By Yusra (Owner)",
-    link: "https://www.google.com/maps/contrib/117292218870607940958"
+  open_hours: {
+    "Monday": ["11 AM–9 PM"],
+    "Tuesday": ["11 AM–9 PM"],
+    "Wednesday": ["11 AM–9 PM"],
+    "Thursday": ["11 AM–9 PM"],
+    "Friday": ["11 AM–9 PM"],
+    "Saturday": ["11 AM–9 PM"],
+    "Sunday": ["11 AM–9 PM"]
   },
-  complete_address: {
-    borough: "H-13",
-    street: "ground floor, Islamabad comforts, main nust road",
-    city: "Islamabad",
-    postal_code: "44000",
-    state: "",
-    country: "PK"
-  },
-  credit_cards_accepted": null,
-  about: [
-    {
-      id: "accessibility",
-      name: "Accessibility",
-      options: [{ name: "Wheelchair accessible seating", enabled: false }]
-    }
-  ],
   user_reviews: [
     {
       Name: "Arbaz Iqra",
@@ -76,17 +49,8 @@ const businessData = {
       Description: "I had a wonderful experience at this parlour the services were excellent, and the staff was very professional, polite, and welcoming A special thanks to the owner who was extremely cooperative, kind, and accommodating throughout the process she made sure everything was comfortable and well-managed i truly appreciate her professionalism and friendly attitude. Highly satisfied with the overall experience.. Highly recommended ❤️",
       Images: null,
       When: "a week ago",
-      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2xVMmRuWnVUV28yTUc5MlQxWlNiWGRSWkhoMU9WRRAB",
-      source: "Google",
-      rating_scale: 5,
-      rating_float: 5,
-      author_url: "https://www.google.com/maps/contrib/101008858303499654544/reviews?hl=en-US",
-      posted_at_unix_micros: 1795341954830183,
-      updated_at_unix_micros": 1795341954830183,
-      language: "en",
-      translated_lang": "",
       text_original: "I had a wonderful experience at this parlour the services were excellent, and the staff was very professional, polite, and welcoming A special thanks to the owner who was extremely cooperative, kind, and accommodating throughout the process she made sure everything was comfortable and well-managed i truly appreciate her professionalism and friendly attitude. Highly satisfied with the overall experience.. Highly recommended ❤️",
-      text_translated": "",
+      text_translated: "",
       published_at: "2026-11-22T10:05:54.830183Z"
     },
     {
@@ -98,17 +62,8 @@ const businessData = {
         "https://lh3.googleusercontent.com/grass-cs/AABkmLcmj97VbQUuMzUAL50iz77e2PzDjdZPjhGec09kPZCloviTr5FsJuPzIhGVOTr57QxyKi-V2GVEPkMHAaGwMutPhCZj77plpGtpFWWnDy1KEhy1aonGKpvYCwO25Fug1HDq-b6NY7Wv8kwa=k-no"
       ],
       When: "2 months ago",
-      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2tGT1JraHdNV0psUzJsRVdtMXNSV1IwWkhkalkyYxAB",
-      source: "Google",
-      rating_scale: 5,
-      rating_float: 5,
-      author_url: "https://www.google.com/maps/contrib/114502140522307012968/reviews?hl=en-US",
-      posted_at_unix_micros: 1789915104469581,
-      updated_at_unix_micros": 1789915150402948,
-      language: "en",
-      translated_lang": "",
       text_original: "Today my wife visited there for hairs services results are outstanding as we expected so professional rates was reasonable and moderate and staff specially faria and zubaida was awesome iA permanent to you",
-      text_translated": "",
+      text_translated: "",
       published_at: "2026-09-20T14:38:24.469581Z"
     },
     {
@@ -120,17 +75,8 @@ const businessData = {
         "https://lh3.googleusercontent.com/grass-cs/AABkmLcLNdJcylIAX_KNHE1x9rxjJr4GjDSAwHWSG2_AdUNKPjS2D372R3T4ZTel_JijBpK3oF3AaqirjljM2lcbqDGIwRIA-sHHXikoxtIWEpiQc5GJkkkftjpQq0WxQNKqTeiM7YMCLDGH-0c=k-no"
       ],
       When: "2 months ago",
-      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2xsNlMwTklSa2xoYURSS1VHVjBaWGxZYjJoaWVsRRAB",
-      source: "Google",
-      rating_scale: 5,
-      rating_float: 5,
-      author_url: "https://www.google.com/maps/contrib/111569855455004491687/reviews?hl=en-US",
-      posted_at_unix_micros: 1789915745842155,
-      updated_at_unix_micros": 1789915745842155,
-      language: "en",
-      translated_lang": "",
       text_original: "I recently took my essential mani cure pedi cure results was awesome highly recommend to students they have special deals place was awesome staff was so prof",
-      text_translated": "",
+      text_translated: "",
       published_at: "2026-09-20T14:49:05.842155Z"
     },
     {
@@ -140,17 +86,8 @@ const businessData = {
       Description: "I got my haircut from Dawood, and he did an amazing job. He was highly skilled, attentive, and really understood what I was looking for. I’m very happy with the result. The staff was also professional, welcoming, and courteous throughout the experience. Overall, it was a great experience, and I would definitely recommend their services.",
       Images: null,
       When: "2 months ago",
-      review_id: "Ci9DQUlRQUNvZENodHljRjlvT2xBd2NXWm1WM2RRV2pCc09XWm1PVE5oTjNWdlkzYxAB",
-      source: "Google",
-      rating_scale: 5,
-      rating_float: 5,
-      author_url: "https://www.google.com/maps/contrib/118444018188389634535/reviews?hl=en-US",
-      posted_at_unix_micros: 1789797335123172,
-      updated_at_unix_micros": 1789797335123172,
-      language: "en",
-      translated_lang": "",
       text_original: "I got my haircut from Dawood, and he did an amazing job. He was highly skilled, attentive, and really understood what I was looking for. I’m very happy with the result. The staff was also professional, welcoming, and courteous throughout the experience. Overall, it was a great experience, and I would definitely recommend their services.",
-      text_translated": "",
+      text_translated: "",
       published_at: "2026-09-19T05:55:35.123172Z"
     },
     {
@@ -163,38 +100,236 @@ const businessData = {
         "https://lh3.googleusercontent.com/grass-cs/AABkmLc-7kcljKjCaN-64qA5BGIXCRpcJsUZSENRmpz5LuFEEcqCmlAZnK0qDnxlXC65UTj1qUOy9uKeJmsfANwDW4jQNPr8oA1JcOM51JholBPZ6lKdVKaDhg1RF2-7mu6AIzRcd9GiLKd3G4yp=k-no"
       ],
       When: "2 months ago",
-      review_id: "Ci9DQUlRQUNvZENodHljRjlvT25aSmNFWXhSMFZDTUhKV2JEVnFia3RxZUV4U1ZsRRAB",
-      source: "Google",
-      rating_scale: 5,
-      rating_float: 5,
-      author_url: "https://www.google.com/maps/contrib/100644453315654888893/reviews?hl=en-US",
-      posted_at_unix_micros: 1789915956667727,
-      updated_at_unix_micros": 1789915957391088,
-      language: "en",
-      translated_lang": "",
       text_original: "I have done makeup and hair stylings from here staff was super professional actually care about you salon was clean products was top notch and results was fabulous 💯 recommend",
-      text_translated": "",
+      text_translated: "",
       published_at: "2026-09-20T14:52:36.667727Z"
     }
   ]
 }
 
-useSeoMeta({
-  title: `${businessData.title} | Premier Beauty Salon in Islamabad`,
-  description: `Glamouron Beauty Lounge By Yusra in H-13 Islamabad. Rated 4.8 stars with 346+ Google reviews for hair styling, professional makeup, manicure, pedicure, and student special deals.`,
-  ogTitle: `${businessData.title} | Top Beauty Salon in Islamabad`,
-  ogDescription: `Visit Glamouron Beauty Lounge By Yusra on Main NUST Road, H-13 Islamabad for expert hair treatments, flawless makeup, manicures & pedicures. Call ${businessData.phone}.`,
-  ogType: 'website',
+const brandStyle = {
+  '--brand': '#be185d',
+  '--brand-dark': '#9d174d',
+  '--brand-soft': '#fdf2f8',
+  '--brand-ink': '#831843'
+}
+
+const pageLocation = computed(() => {
+  const parts = []
+  if (business.complete_address.borough) parts.push(business.complete_address.borough)
+  if (business.complete_address.city) parts.push(business.complete_address.city)
+  return parts.join(', ') || 'Islamabad'
 })
 
-// MANDATORY Open Graph Image declarations
+const fullAddressCleaned = computed(() => {
+  if (business.complete_address.street || business.complete_address.city) {
+    const parts = [
+      business.complete_address.street,
+      business.complete_address.borough,
+      business.complete_address.city,
+      business.complete_address.postal_code,
+      business.complete_address.country === 'PK' ? 'Pakistan' : business.complete_address.country
+    ].filter(Boolean)
+    return parts.join(', ')
+  }
+  return business.address.replace(/\|/g, '').replace(/\s+/g, ' ').trim()
+})
+
+const phoneTelLink = computed(() => {
+  if (!business.phone) return ''
+  const digits = business.phone.replace(/[^\d+]/g, '')
+  return `tel:${digits}`
+})
+
+const directionsUrl = computed(() => {
+  const lat = business.latitude
+  const lng = business.longtitude
+  if (lat && lng) {
+    let url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+    if (business.place_id) {
+      url += `&destination_place_id=${business.place_id}`
+    }
+    return url
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddressCleaned.value)}`
+})
+
+const mapEmbedUrl = computed(() => {
+  const lat = business.latitude
+  const lng = business.longtitude
+  if (lat && lng) {
+    return `https://www.google.com/maps?q=${lat},${lng}&output=embed`
+  }
+  return ''
+})
+
+const todayName = ref<string | null>(null)
+
+onMounted(() => {
+  try {
+    const day = new Intl.DateTimeFormat('en-US', {
+      weekday: 'long',
+      timeZone: business.timezone || 'Asia/Karachi'
+    }).format(new Date())
+    todayName.value = day
+  } catch {
+    todayName.value = null
+  }
+})
+
+const daysOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+const hoursList = computed(() => {
+  return daysOrder.map(day => {
+    const hoursArr = business.open_hours[day as keyof typeof business.open_hours] || ['Closed']
+    return {
+      day,
+      hours: hoursArr.join(', '),
+      isToday: todayName.value === day
+    }
+  })
+})
+
+const todayHoursText = computed(() => {
+  if (!todayName.value) return null
+  const found = hoursList.value.find(h => h.day === todayName.value)
+  return found ? found.hours : null
+})
+
+const ratingsCounts = computed(() => {
+  const total = business.review_count || 1
+  return [5, 4, 3, 2, 1].map(stars => {
+    const count = business.reviews_per_rating[stars.toString() as keyof typeof business.reviews_per_rating] || 0
+    const pct = Math.round((count / total) * 100)
+    return { stars, count, pct }
+  })
+})
+
+const expandedReviews = ref<Record<number, boolean>>({})
+
+function toggleReviewExpand(index: number) {
+  expandedReviews.value[index] = !expandedReviews.value[index]
+}
+
+function formatDate(isoStr: string) {
+  if (!isoStr) return ''
+  try {
+    const date = new Date(isoStr)
+    return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(date)
+  } catch {
+    return ''
+  }
+}
+
+const customerPhotos = computed(() => {
+  const photos: Array<{ url: string; author: string }> = []
+  business.user_reviews.forEach(rev => {
+    if (rev.Images && rev.Images.length > 0) {
+      rev.Images.forEach(imgUrl => {
+        if (imgUrl && !photos.some(p => p.url === imgUrl)) {
+          photos.push({ url: imgUrl, author: rev.Name })
+        }
+      })
+    }
+  })
+  if (business.thumbnail && !photos.some(p => p.url === business.thumbnail)) {
+    photos.unshift({ url: business.thumbnail, author: business.title })
+  }
+  return photos
+})
+
+const isMobileMenuOpen = ref(false)
+
+function closeMobileMenu() {
+  isMobileMenuOpen.value = false
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    closeMobileMenu()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+const failedImages = ref<Record<string, boolean>>({})
+
+function handleImageError(key: string) {
+  failedImages.value[key] = true
+}
+
+const offeringsList = [
+  {
+    title: 'Haircare & Hair Styling',
+    description: 'Professional haircuts, specialized hair treatments, styling, and coloring customized for every hair type.',
+    tag: 'Popular'
+  },
+  {
+    title: 'Makeup & Event Styling',
+    description: 'Flawless makeup application and creative hair styling tailored for special events, parties, and occasions.',
+    tag: 'Attributed'
+  },
+  {
+    title: 'Essential Manicure & Pedicure',
+    description: 'Relaxing nail care, essential manicures, and pedicures with specialized deals for students.',
+    tag: 'Student Deals'
+  }
+]
+
+const whyUsPoints = [
+  {
+    title: 'Professional & Welcoming Staff',
+    detail: 'Clients highlight our polite, cooperative, and highly attentive team members who ensure every visit is comfortable and well-managed.',
+    quote: 'The staff was very professional, polite, and welcoming.',
+    author: 'Arbaz Iqra'
+  },
+  {
+    title: 'Outstanding Hair & Beauty Results',
+    detail: 'From precise haircuts to hair services and party makeup, guests report results that consistently match high expectations.',
+    quote: 'Results are outstanding as we expected so professional...',
+    author: 'Daud Khokhar'
+  },
+  {
+    title: 'Student-Friendly Special Deals',
+    detail: 'We offer accessible mani-pedi packages and essential grooming services with moderate, transparent pricing.',
+    quote: 'Highly recommend to students they have special deals!',
+    author: 'Mishal Javied'
+  },
+  {
+    title: 'Clean Environment & Quality Products',
+    detail: 'Our lounge maintains strict cleanliness standards and uses top-notch beauty products for all treatments.',
+    quote: 'Salon was clean products was top notch and results was fabulous.',
+    author: 'Shalughori Shalu'
+  }
+]
+
+useHead({
+  htmlAttrs: {
+    lang: 'en',
+    class: 'scroll-smooth'
+  }
+})
+
+useSeoMeta({
+  title: `${business.title} | ${business.category} in ${pageLocation.value}`,
+  description: `${business.title} is a top-rated ${business.category.toLowerCase()} located at ${pageLocation.value}. Rated 4.8 stars by 346 clients for haircuts, makeup, and mani-pedi services.`,
+  ogTitle: `${business.title} | ${business.category} in ${pageLocation.value}`,
+  ogDescription: `Visit ${business.title} on Main NUST Road, H-13 Islamabad. Rated 4.8 stars based on 346 Google reviews. Call for bookings and student deals.`,
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: `${business.title} | ${business.category} in ${pageLocation.value}`,
+  twitterDescription: `Top-rated beauty salon in H-13 Islamabad offering haircuts, makeup styling, manicures, and pedicures.`
+})
+
 defineOgImage(
   'BusinessInfo.takumi',
   {},
   {
     key: 'og',
     width: 1200,
-    height: 630,
+    height: 630
   }
 )
 
@@ -204,905 +339,770 @@ defineOgImage(
   {
     key: 'whatsapp',
     width: 800,
-    height: 800,
+    height: 800
   }
 )
 
-// Mobile menu toggle state
-const isMobileMenuOpen = ref(false)
-const selectedGalleryImage = ref<string | null>(null)
-
-// Phone link helper
-const formattedPhone = computed(() => businessData.phone || '')
-const phoneTelUrl = computed(() => `tel:${businessData.phone.replace(/\s+/g, '')}`)
-
-// Directions link helper
-const directionsUrl = computed(() => businessData.link || `https://www.google.com/maps/search/?api=1&query=${businessData.latitude},${businessData.longitude}`)
-
-// All collected real images from JSON
-const galleryImages = computed(() => {
-  const imgs: { url: string; title: string }[] = []
-  if (businessData.thumbnail) {
-    imgs.push({ url: businessData.thumbnail, title: 'Salon Atmosphere & Lounge Showcase' })
-  }
-  businessData.user_reviews.forEach((rev) => {
-    if (rev.Images && rev.Images.length > 0) {
-      rev.Images.forEach((img, idx) => {
-        imgs.push({
-          url: img,
-          title: `${rev.Name}'s Salon Result Showcase ${idx + 1}`
-        })
-      })
+useSchemaOrg([
+  defineLocalBusiness({
+    name: business.title,
+    category: business.category,
+    address: {
+      streetAddress: business.complete_address.street,
+      addressLocality: business.complete_address.city,
+      postalCode: business.complete_address.postal_code,
+      addressCountry: business.complete_address.country
+    },
+    geo: {
+      latitude: business.latitude,
+      longitude: business.longtitude
+    },
+    telephone: business.phone,
+    url: business.link,
+    aggregateRating: {
+      ratingValue: business.review_rating,
+      reviewCount: business.review_count
     }
   })
-  return imgs
-})
-
-// Services curated directly from business categories, reviews, and context
-const services = [
-  {
-    id: 'hair-styling',
-    icon: 'i-lucide-scissors',
-    title: 'Hair Styling & Precision Cuts',
-    description: 'Custom haircuts, precision styling, and hair transformations by expert stylists including Dawood, Faria, and Zubaida.',
-    tag: 'Popular Choice'
-  },
-  {
-    id: 'makeup-glam',
-    icon: 'i-lucide-sparkles',
-    title: 'Professional & Event Makeup',
-    description: 'Flawless makeup styling using top-notch products tailored for special occasions, parties, and bridal glam.',
-    tag: 'Client Favorite'
-  },
-  {
-    id: 'mani-pedi',
-    icon: 'i-lucide-heart-handshake',
-    title: 'Essential Manicure & Pedicure',
-    description: 'Relaxing, thorough manicure and pedicure treatments for soft, rejuvenated, impeccably groomed hands and feet.',
-    tag: 'Special Deals'
-  },
-  {
-    id: 'student-deals',
-    icon: 'i-lucide-graduation-cap',
-    title: 'NUST Student Special Packages',
-    description: 'Exclusive, budget-friendly beauty packages designed specifically for university students located on Main NUST Road.',
-    tag: 'Best Value'
-  }
-]
-
-// Current Day Highlights
-const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-const currentDayName = ref('')
-
-onMounted(() => {
-  const now = new Date()
-  currentDayName.value = daysOfWeek[now.getDay()]
-})
-
-// Calculate review percentages
-const ratingDistribution = computed(() => {
-  const total = businessData.review_count || 1
-  const counts = businessData.reviews_per_rating
-  return [
-    { stars: 5, count: counts['5'], percent: Math.round((counts['5'] / total) * 100) },
-    { stars: 4, count: counts['4'], percent: Math.round((counts['4'] / total) * 100) },
-    { stars: 3, count: counts['3'], percent: Math.round((counts['3'] / total) * 100) },
-    { stars: 2, count: counts['2'], percent: Math.round((counts['2'] / total) * 100) },
-    { stars: 1, count: counts['1'], percent: Math.round((counts['1'] / total) * 100) }
-  ]
-})
+])
 </script>
 
 <template>
-  <div class="min-h-screen bg-white text-gray-900 font-sans selection:bg-rose-100 selection:text-rose-900">
-    <!-- Top Announcement Bar -->
-    <div class="bg-rose-900 text-rose-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="hidden md:flex items-center space-x-4 text-rose-200">
-          <span class="flex items-center gap-1">
-            <UIcon name="i-lucide-map-pin" class="w-4 h-4 text-rose-300" />
-            H-13 Main NUST Road, Islamabad
-          </span>
-          <span>•</span>
-          <span class="flex items-center gap-1">
-            <UIcon name="i-lucide-clock" class="w-4 h-4 text-rose-300" />
-            Open Daily: 11:00 AM – 9:00 PM
-          </span>
-        </div>
-        <div class="mx-auto md:mx-0 flex items-center gap-3">
-          <span class="bg-rose-800 text-rose-100 px-2 py-0.5 rounded text-xs font-semibold">★ {{ businessData.review_rating }} Rating</span>
-          <span>Special Student Deals Available!</span>
-          <a :href="phoneTelUrl" class="underline font-semibold hover:text-white transition-colors">Call Now</a>
-        </div>
-      </div>
-    </div>
+  <div :style="brandStyle" class="min-h-dvh bg-stone-50 text-stone-900 font-sans antialiased selection:bg-(--brand-soft) selection:text-(--brand-ink)">
+    <!-- Skip link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-(--brand-ink) focus:font-medium focus:shadow-md focus:rounded-sm focus:outline-hidden focus:ring-2 focus:ring-(--brand)"
+    >
+      Skip to main content
+    </a>
 
-    <!-- Sticky Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100 shadow-xs">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-stone-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <!-- Logo / Brand -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-rose-700 transition-colors">
-            G
-          </div>
-          <div>
-            <span class="block font-serif text-lg sm:text-xl font-bold tracking-tight text-gray-900 leading-tight">
-              Glamouron
-            </span>
-            <span class="block text-xs font-medium text-rose-700 tracking-wider uppercase">
-              Beauty Lounge By Yusra
-            </span>
-          </div>
+        <a href="#hero" class="text-lg sm:text-xl font-serif font-bold text-stone-900 tracking-tight hover:text-(--brand-ink) transition-colors">
+          {{ business.title }}
         </a>
 
-        <!-- Desktop Links -->
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-700">
-          <a href="#about" class="hover:text-rose-600 transition-colors">About</a>
-          <a href="#services" class="hover:text-rose-600 transition-colors">Services</a>
-          <a href="#gallery" class="hover:text-rose-600 transition-colors">Gallery</a>
-          <a href="#reviews" class="hover:text-rose-600 transition-colors">Reviews</a>
-          <a href="#hours" class="hover:text-rose-600 transition-colors">Hours</a>
-          <a href="#location" class="hover:text-rose-600 transition-colors">Location</a>
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+          <a href="#about" class="hover:text-(--brand-ink) transition-colors">About</a>
+          <a href="#services" class="hover:text-(--brand-ink) transition-colors">Services</a>
+          <a href="#gallery" class="hover:text-(--brand-ink) transition-colors">Gallery</a>
+          <a href="#why-us" class="hover:text-(--brand-ink) transition-colors">Why Choose Us</a>
+          <a href="#reviews" class="hover:text-(--brand-ink) transition-colors">Reviews</a>
+          <a href="#hours" class="hover:text-(--brand-ink) transition-colors">Hours</a>
+          <a href="#visit" class="hover:text-(--brand-ink) transition-colors">Location</a>
         </nav>
 
-        <!-- CTA Buttons -->
-        <div class="hidden sm:flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-3">
           <a
-            :href="phoneTelUrl"
-            class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm hover:shadow transition-all"
+            :href="phoneTelLink"
+            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand)"
           >
-            <UIcon name="i-lucide-phone" class="w-4 h-4" />
-            <span>{{ formattedPhone }}</span>
+            <UIcon name="i-lucide-phone" class="size-4 mr-2" aria-hidden="true" />
+            Call Lounge
           </a>
         </div>
 
         <!-- Mobile Menu Toggle Button -->
         <button
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
           type="button"
-          class="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-sm text-stone-700 hover:text-stone-900 hover:bg-stone-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand)"
+          :aria-expanded="isMobileMenuOpen"
+          aria-controls="mobile-menu"
           aria-label="Toggle navigation menu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
-          <UIcon :name="isMobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-6 h-6" />
+          <UIcon :name="isMobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" aria-hidden="true" />
         </button>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div v-if="isMobileMenuOpen" class="md:hidden border-b border-gray-200 bg-white px-4 pt-2 pb-6 space-y-3">
+      <div
+        id="mobile-menu"
+        v-show="isMobileMenuOpen"
+        class="md:hidden border-b border-stone-200 bg-white px-4 pt-2 pb-6 space-y-3"
+      >
         <a
           href="#about"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          About Salon
+          About
         </a>
         <a
           href="#services"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          Services & Packages
+          Services
         </a>
         <a
           href="#gallery"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          Photo Gallery
+          Gallery
+        </a>
+        <a
+          href="#why-us"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
+        >
+          Why Choose Us
         </a>
         <a
           href="#reviews"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          Client Reviews ({{ businessData.review_count }})
+          Reviews
         </a>
         <a
           href="#hours"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          Opening Hours
+          Hours
         </a>
         <a
-          href="#location"
-          @click="isMobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-rose-600 hover:bg-rose-50"
+          href="#visit"
+          class="block py-2 text-base font-medium text-stone-700 hover:text-(--brand-ink)"
+          @click="closeMobileMenu"
         >
-          Find Us
+          Location
         </a>
         <div class="pt-2">
           <a
-            :href="phoneTelUrl"
-            class="flex items-center justify-center gap-2 w-full bg-rose-600 text-white font-semibold py-3 rounded-xl shadow-xs"
+            :href="phoneTelLink"
+            class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors"
+            @click="closeMobileMenu"
           >
-            <UIcon name="i-lucide-phone-call" class="w-5 h-5" />
-            <span>Call {{ formattedPhone }}</span>
+            <UIcon name="i-lucide-phone" class="size-4 mr-2" aria-hidden="true" />
+            Call {{ business.phone }}
           </a>
         </div>
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-b from-rose-50/60 via-white to-white py-12 sm:py-20 lg:py-24 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          <!-- Left Text Content -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <!-- Review Badge -->
-            <div class="inline-flex items-center gap-2 bg-white border border-rose-200 shadow-xs px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-800">
-              <div class="flex text-amber-400">
-                <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
-                <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
-                <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
-                <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
-                <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="hero" class="relative bg-white pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-(--brand-soft) text-(--brand-ink) text-xs sm:text-sm font-semibold tracking-wide">
+                <UIcon name="i-lucide-sparkles" class="size-4" aria-hidden="true" />
+                <span>{{ business.category }} · {{ pageLocation }}</span>
               </div>
-              <span class="font-bold text-gray-900">{{ businessData.review_rating }}</span>
-              <span class="text-gray-500">({{ businessData.review_count }} Verified Google Reviews)</span>
-            </div>
 
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
-              Radiate Elegance &amp; Confidence at <span class="text-rose-700">Glamouron Lounge</span>
-            </h1>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 tracking-tight leading-tight text-balance">
+                {{ business.title }}
+              </h1>
 
-            <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Islamabad’s top-rated beauty lounge located conveniently on Main NUST Road, H-13. Specializing in expert hair styling, flawless makeup, essential manicures &amp; pedicures, and student deals in a warm, welcoming environment.
-            </p>
+              <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl text-pretty">
+                Dedicated beauty lounge in H-13 Islamabad providing professional haircuts, event makeup, essential manicure-pedicure packages, and personalized client care.
+              </p>
 
-            <!-- Highlights list -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-left text-xs sm:text-sm text-gray-700">
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Expert Stylists</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Student Deals</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Top-Notch Hygiene</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Personalized Care</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Open 7 Days a Week</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-rose-600 shrink-0" />
-                <span>Friendly Staff</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a
-                :href="phoneTelUrl"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-base px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
-              >
-                <UIcon name="i-lucide-calendar-check" class="w-5 h-5" />
-                <span>Book Appointment</span>
-              </a>
-              <a
-                :href="directionsUrl"
-                target="_blank"
-                rel="noopener"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-rose-50 text-gray-800 border border-gray-300 font-semibold text-base px-6 py-3.5 rounded-full transition-colors"
-              >
-                <UIcon name="i-lucide-navigation" class="w-5 h-5 text-rose-600" />
-                <span>Get Directions</span>
-              </a>
-            </div>
-
-            <p class="text-xs text-gray-500 pt-1">
-              Ground Floor, Islamabad Comforts, Main NUST Road, H-13, Islamabad
-            </p>
-          </div>
-
-          <!-- Right Showcase Image & Card -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <!-- Decorative border backdrop -->
-              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-rose-200 to-pink-100 transform rotate-1 blur-xs"></div>
-              
-              <div class="relative bg-white rounded-2xl overflow-hidden shadow-xl border border-rose-100">
-                <img
-                  :src="businessData.thumbnail"
-                  alt="Glamouron Beauty Lounge Atmosphere"
-                  class="w-full h-80 sm:h-96 object-cover object-center"
-                />
-                
-                <div class="p-6 bg-white space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md">
-                      Featured Lounge
-                    </span>
-                    <span class="text-xs font-semibold text-gray-500">Islamabad, PK</span>
+              <!-- Rating Badge -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200/80 rounded-sm">
+                  <div class="flex text-amber-500" aria-label="Rating: 4.8 out of 5 stars">
+                    <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-4 fill-amber-400 text-amber-400" aria-hidden="true" />
                   </div>
-                  <h3 class="font-serif text-xl font-bold text-gray-900">
-                    Glamouron Beauty Lounge
-                  </h3>
-                  <p class="text-sm text-gray-600 leading-snug">
-                    Dedicated to providing an outstanding salon experience with friendly, polite staff and customized treatments.
-                  </p>
+                  <span class="text-sm font-bold text-stone-900">{{ business.review_rating }}</span>
                 </div>
+                <a href="#reviews" class="text-sm font-medium text-stone-600 underline hover:text-(--brand-ink) transition-colors">
+                  Based on {{ business.review_count }} verified Google reviews
+                </a>
               </div>
 
-              <!-- Floating Rating Card -->
-              <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg">
-                  ★ 4.8
-                </div>
-                <div>
-                  <p class="text-xs text-gray-500 font-medium">Customer Rating</p>
-                  <p class="text-sm font-bold text-gray-900">318 5-Star Reviews</p>
-                </div>
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+                <a
+                  :href="phoneTelLink"
+                  class="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand)"
+                >
+                  <UIcon name="i-lucide-phone" class="size-5 mr-2" aria-hidden="true" />
+                  Call for Appointment
+                </a>
+                <a
+                  :href="directionsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-stone-400"
+                >
+                  <UIcon name="i-lucide-map-pin" class="size-5 mr-2 text-stone-500" aria-hidden="true" />
+                  Get Directions
+                </a>
               </div>
 
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust Stats Bar -->
-    <section class="border-y border-gray-100 bg-gray-50/70 py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-            <div class="text-2xl sm:text-3xl font-extrabold text-rose-600">4.8 / 5.0</div>
-            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Average Review Score</div>
-          </div>
-          <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-            <div class="text-2xl sm:text-3xl font-extrabold text-gray-900">346+</div>
-            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Satisfied Clients</div>
-          </div>
-          <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-            <div class="text-2xl sm:text-3xl font-extrabold text-gray-900">7 Days</div>
-            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">11:00 AM – 9:00 PM Daily</div>
-          </div>
-          <div class="p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-            <div class="text-2xl sm:text-3xl font-extrabold text-rose-600">H-13</div>
-            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Main NUST Road Location</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-50 px-3 py-1 rounded-full">
-              About Glamouron Beauty Lounge
+              <!-- Address Quick Line -->
+              <div class="pt-2 text-xs sm:text-sm text-stone-500 flex items-start gap-2">
+                <UIcon name="i-lucide-building" class="size-4 shrink-0 mt-0.5 text-stone-400" aria-hidden="true" />
+                <span>{{ fullAddressCleaned }}</span>
+              </div>
             </div>
 
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
-              Personalized Beauty &amp; Professional Haircare Managed by Yusra
-            </h2>
+            <!-- Hero Image Frame -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="relative w-full max-w-md bg-stone-100 rounded-lg p-2 border border-stone-200 shadow-sm">
+                <div class="aspect-4/5 w-full overflow-hidden rounded-md relative bg-stone-200">
+                  <img
+                    v-if="!failedImages['hero-thumb']"
+                    :src="business.thumbnail"
+                    :alt="`${business.title} – ${business.category}`"
+                    width="408"
+                    height="510"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover"
+                    @error="handleImageError('hero-thumb')"
+                  />
+                  <div v-else class="w-full h-full flex items-center justify-center bg-stone-200 text-stone-500">
+                    <UIcon name="i-lucide-sparkles" class="size-12 text-stone-400" aria-hidden="true" />
+                  </div>
+                </div>
+                <div class="mt-3 px-2 pb-1 text-center">
+                  <span class="text-xs font-serif font-medium text-stone-600 block">Glamouron Beauty Lounge</span>
+                  <span class="text-xs text-stone-400">Main NUST Road, H-13 Islamabad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <p class="text-gray-600 leading-relaxed text-base">
-              Located on the ground floor of Islamabad Comforts on Main NUST Road (H-13), <strong>Glamouron Beauty Lounge By Yusra</strong> offers a modern sanctuary for women seeking high-quality, professional beauty services at moderate rates.
+      <!-- Highlights Strip -->
+      <section class="bg-stone-100 py-6 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+            <div class="p-3 bg-white rounded-sm border border-stone-200 shadow-2xs">
+              <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Rating</span>
+              <span class="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 block">4.8 / 5.0</span>
+              <span class="text-xs text-stone-500">346 Google Reviews</span>
+            </div>
+            <div class="p-3 bg-white rounded-sm border border-stone-200 shadow-2xs">
+              <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Location</span>
+              <span class="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 block">H-13 Sector</span>
+              <span class="text-xs text-stone-500">Main NUST Road, Islamabad</span>
+            </div>
+            <div class="p-3 bg-white rounded-sm border border-stone-200 shadow-2xs">
+              <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Specialty</span>
+              <span class="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 block">Hair & Beauty</span>
+              <span class="text-xs text-stone-500">Styling, Makeup & Mani-Pedi</span>
+            </div>
+            <div class="p-3 bg-white rounded-sm border border-stone-200 shadow-2xs">
+              <span class="block text-xs uppercase tracking-wider text-stone-500 font-semibold">Today's Hours</span>
+              <span class="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 block">
+                {{ todayHoursText || '11 AM–9 PM' }}
+              </span>
+              <span class="text-xs text-stone-500">Open 7 Days a Week</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-16 sm:py-24 bg-white border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">About Our Lounge</h2>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2 tracking-tight">
+              A welcoming sanctuary for personal care, hair services, and makeup in Islamabad.
             </p>
-
-            <p class="text-gray-600 leading-relaxed text-base">
-              Under Yusra's cooperative and accommodating management, our dedicated team of professionals—including renowned hair specialists like Dawood, Faria, and Zubaida—ensures every client experiences top-notch cleanliness, genuine care, and stunning results.
-            </p>
-
-            <div class="space-y-4 pt-2">
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-1">
-                  <UIcon name="i-lucide-sparkles" class="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Uncompromised Cleanliness &amp; Quality</h4>
-                  <p class="text-sm text-gray-600">We utilize premium products in a spotless, comfortable setting to deliver flawless, lasting outcomes.</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-1">
-                  <UIcon name="i-lucide-users" class="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Welcoming &amp; Attentive Staff</h4>
-                  <p class="text-sm text-gray-600">Our polite, skilled team takes time to understand exactly what you want and ensures your absolute satisfaction.</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-1">
-                  <UIcon name="i-lucide-badge-percent" class="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Reasonable Rates &amp; Student Discounts</h4>
-                  <p class="text-sm text-gray-600">Special deals designed for NUST students and residents without compromising on luxury service quality.</p>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- Visual Grid -->
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="space-y-4">
-              <div class="bg-rose-50 rounded-2xl p-6 border border-rose-100 space-y-2">
-                <UIcon name="i-lucide-heart" class="w-8 h-8 text-rose-600" />
-                <h4 class="font-bold text-gray-900 text-lg">318+ Five Star Reviews</h4>
-                <p class="text-xs text-gray-600">Consistently praised by clients for exceptional hospitality and results.</p>
-              </div>
-              <img
-                v-if="galleryImages[1]"
-                :src="galleryImages[1].url"
-                alt="Hair and Styling Result"
-                class="w-full h-48 object-cover rounded-2xl shadow-sm border border-gray-200"
-              />
-            </div>
-            <div class="space-y-4 pt-6">
-              <img
-                v-if="galleryImages[0]"
-                :src="galleryImages[0].url"
-                alt="Manicure Pedicure Showcase"
-                class="w-full h-52 object-cover rounded-2xl shadow-sm border border-gray-200"
-              />
-              <div class="bg-gray-900 text-white rounded-2xl p-6 space-y-2 shadow-sm">
-                <UIcon name="i-lucide-map-pin" class="w-7 h-7 text-rose-400" />
-                <h4 class="font-bold text-white text-lg">H-13 Islamabad</h4>
-                <p class="text-xs text-gray-300">Ground floor, Islamabad Comforts on Main NUST Road.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Services & Offerings -->
-    <section id="services" class="py-16 sm:py-24 bg-gray-50/60 border-y border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span class="text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
-            Our Services
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900">
-            Expert Beauty Treatments &amp; Salon Services
-          </h2>
-          <p class="text-gray-600 text-base">
-            From precision haircuts to professional makeup and relaxing manicure-pedicures, explore our core offerings tailored for every occasion.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div
-            v-for="service in services"
-            :key="service.id"
-            class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-colors">
-                  <UIcon :name="service.icon" class="w-6 h-6" />
-                </div>
-                <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">
-                  {{ service.tag }}
-                </span>
-              </div>
-
-              <h3 class="font-bold text-xl text-gray-900 font-serif">
-                {{ service.title }}
-              </h3>
-
-              <p class="text-sm text-gray-600 leading-relaxed">
-                {{ service.description }}
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-4 text-stone-600 leading-relaxed text-base sm:text-lg">
+              <p>
+                Glamouron Beauty Lounge By Yusra is located on the ground floor of Islamabad Comforts on Main NUST Road, H-13. We provide a clean, peaceful, and professional atmosphere where clients receive tailored beauty treatments designed to accentuate their personal style.
               </p>
+              <p>
+                Our services include expert haircutting, custom hair styling, event makeup, and essential manicure-pedicure packages. Clients frequently emphasize our friendly staff, accommodating service management, and moderate rates suited for university students and local residents alike.
+              </p>
+
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-sm bg-stone-50 border border-stone-200">
+                  <h3 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                    <UIcon name="i-lucide-check-circle-2" class="size-4 text-(--brand-ink)" aria-hidden="true" />
+                    Dedicated Staff & Hygiene
+                  </h3>
+                  <p class="text-xs text-stone-500 mt-1">Clean, sanitized lounge environment using high-quality products for hair and skin care.</p>
+                </div>
+                <div class="p-4 rounded-sm bg-stone-50 border border-stone-200">
+                  <h3 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                    <UIcon name="i-lucide-check-circle-2" class="size-4 text-(--brand-ink)" aria-hidden="true" />
+                    Special Student Offers
+                  </h3>
+                  <p class="text-xs text-stone-500 mt-1">Conveniently located near NUST campus with special deals on manicures and pedicures.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="pt-6 mt-6 border-t border-gray-100">
+            <!-- Additional Detail Box -->
+            <div class="lg:col-span-5 bg-stone-50 p-6 sm:p-8 rounded-md border border-stone-200 space-y-6">
+              <h3 class="text-lg font-serif font-bold text-stone-900">At a Glance</h3>
+              <dl class="space-y-4 text-sm divide-y divide-stone-200">
+                <div class="pt-3 flex justify-between">
+                  <dt class="text-stone-500">Business Category</dt>
+                  <dd class="font-medium text-stone-900">Beauty salon</dd>
+                </div>
+                <div class="pt-3 flex justify-between">
+                  <dt class="text-stone-500">Overall Rating</dt>
+                  <dd class="font-medium text-stone-900">4.8 / 5.0 (346 Reviews)</dd>
+                </div>
+                <div class="pt-3 flex justify-between">
+                  <dt class="text-stone-500">Primary Location</dt>
+                  <dd class="font-medium text-stone-900">Main NUST Road, H-13</dd>
+                </div>
+                <div class="pt-3 flex justify-between">
+                  <dt class="text-stone-500">Weekly Hours</dt>
+                  <dd class="font-medium text-stone-900">Mon–Sun: 11:00 AM – 9:00 PM</dd>
+                </div>
+                <div class="pt-3 flex justify-between">
+                  <dt class="text-stone-500">Phone Contact</dt>
+                  <dd class="font-medium text-(--brand-ink)">{{ business.phone }}</dd>
+                </div>
+              </dl>
               <a
-                :href="phoneTelUrl"
-                class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:text-rose-800"
+                :href="phoneTelLink"
+                class="w-full inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors"
               >
-                <span>Inquire &amp; Book</span>
-                <UIcon name="i-lucide-arrow-right" class="w-4 h-4" />
+                <UIcon name="i-lucide-phone" class="size-4 mr-2" aria-hidden="true" />
+                Contact for Inquiries
               </a>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Student Special Banner -->
-        <div class="mt-12 bg-gradient-to-r from-rose-900 to-rose-950 text-white rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="space-y-2 text-center md:text-left">
-            <span class="bg-rose-800 text-rose-200 text-xs font-bold uppercase px-3 py-1 rounded-full">
-              University Student Perks
-            </span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold">
-              Special Deals for NUST &amp; Islamabad Students!
-            </h3>
-            <p class="text-rose-200 text-sm max-w-xl">
-              Conveniently located right outside NUST gate in H-13. Visit us with your student ID for essential manicure, pedicure, and haircut discounts.
+      <!-- Services Section -->
+      <section id="services" class="py-16 sm:py-24 bg-stone-50 border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Lounge Offerings</h2>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2">
+              Featured Beauty & Grooming Services
+            </p>
+            <p class="text-sm text-stone-600 mt-2">
+              Attributed from client reviews and client requests at Glamouron Beauty Lounge.
             </p>
           </div>
-          <a
-            :href="phoneTelUrl"
-            class="shrink-0 bg-white text-rose-900 hover:bg-rose-50 font-bold px-6 py-3.5 rounded-full text-sm shadow-sm transition-colors"
-          >
-            Claim Student Deal
-          </a>
-        </div>
 
-      </div>
-    </section>
-
-    <!-- Image Gallery -->
-    <section id="gallery" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-50 px-3 py-1 rounded-full">
-              Real Client Showcase
-            </span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
-              Our Recent Salon Transformations
-            </h2>
-          </div>
-          <p class="text-gray-600 text-sm max-w-md">
-            Browse real pictures shared by our satisfied customers highlighting our haircut, styling, makeup, and nail care results.
-          </p>
-        </div>
-
-        <!-- Image Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="(img, idx) in galleryImages"
-            :key="idx"
-            @click="selectedGalleryImage = img.url"
-            class="group relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-gray-100 cursor-pointer border border-gray-200 shadow-xs hover:shadow-md transition-all"
-          >
-            <img
-              :src="img.url"
-              :alt="img.title"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-              <div class="text-white text-sm font-medium flex items-center justify-between w-full">
-                <span>{{ img.title }}</span>
-                <UIcon name="i-lucide-maximize-2" class="w-5 h-5 text-rose-300" />
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              v-for="(service, idx) in offeringsList"
+              :key="idx"
+              class="bg-white p-6 rounded-md border border-stone-200 shadow-xs flex flex-col justify-between hover:border-stone-300 transition-colors"
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="inline-block p-2 rounded-sm bg-(--brand-soft) text-(--brand-ink)">
+                    <UIcon name="i-lucide-scissors" class="size-5" aria-hidden="true" />
+                  </span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">
+                    {{ service.tag }}
+                  </span>
+                </div>
+                <h3 class="text-lg font-serif font-bold text-stone-900 mt-4">
+                  {{ service.title }}
+                </h3>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                  {{ service.description }}
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-stone-100">
+                <a
+                  :href="phoneTelLink"
+                  class="text-xs font-bold text-(--brand-ink) hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Inquire for current deals</span>
+                  <UIcon name="i-lucide-arrow-right" class="size-3" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- Modal for Gallery Preview -->
-    <div
-      v-if="selectedGalleryImage"
-      @click="selectedGalleryImage = null"
-      class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-xs"
-    >
-      <div class="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden p-2">
-        <button
-          @click="selectedGalleryImage = null"
-          class="absolute top-4 right-4 bg-gray-900/80 text-white p-2 rounded-full hover:bg-black z-10"
-          aria-label="Close modal"
-        >
-          <UIcon name="i-lucide-x" class="w-6 h-6" />
-        </button>
-        <img :src="selectedGalleryImage" alt="Enlarged view" class="w-full max-h-[80vh] object-contain rounded-xl" />
-      </div>
-    </div>
-
-    <!-- Customer Reviews / Testimonials -->
-    <section id="reviews" class="py-16 sm:py-24 bg-gray-50/70 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span class="text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
-            Client Testimonials
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900">
-            Loved by 340+ Happy Customers
-          </h2>
-          <p class="text-gray-600 text-base">
-            Read real feedback from verified Google reviews about our services, staff professionalism, and comfortable atmosphere.
-          </p>
-        </div>
-
-        <!-- Rating Overview Grid -->
-        <div class="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-xs mb-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          
-          <div class="md:col-span-4 text-center md:border-r border-gray-100 md:pr-8">
-            <div class="text-5xl font-extrabold text-gray-900 font-serif">4.8</div>
-            <div class="flex justify-center text-amber-400 my-2">
-              <UIcon name="i-lucide-star" class="w-6 h-6 fill-current" />
-              <UIcon name="i-lucide-star" class="w-6 h-6 fill-current" />
-              <UIcon name="i-lucide-star" class="w-6 h-6 fill-current" />
-              <UIcon name="i-lucide-star" class="w-6 h-6 fill-current" />
-              <UIcon name="i-lucide-star" class="w-6 h-6 fill-current" />
-            </div>
-            <p class="text-sm font-semibold text-gray-700">Overall Rating on Google</p>
-            <p class="text-xs text-gray-500 mt-1">Based on 346 verified reviews</p>
+      <!-- Gallery Section (if customer photos exist) -->
+      <section v-if="customerPhotos.length > 0" id="gallery" class="py-16 sm:py-24 bg-white border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Visual Gallery</h2>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2">
+              Photos Shared by Guests on Google
+            </p>
+            <p class="text-sm text-stone-500 mt-2">
+              Real imagery shared by clients after visiting Glamouron Beauty Lounge.
+            </p>
           </div>
 
-          <div class="md:col-span-8 space-y-2">
-            <div v-for="item in ratingDistribution" :key="item.stars" class="flex items-center gap-3 text-xs sm:text-sm">
-              <span class="w-12 font-semibold text-gray-700 text-right">{{ item.stars }} Stars</span>
-              <div class="flex-1 bg-gray-100 rounded-full h-3 overflow-hidden">
-                <div class="bg-amber-400 h-full rounded-full" :style="{ width: `${item.percent}%` }"></div>
-              </div>
-              <span class="w-12 text-gray-500 text-left font-mono">{{ item.count }}</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- User Reviews Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="(rev, idx) in businessData.user_reviews"
-            :key="rev.review_id || idx"
-            class="bg-white rounded-2xl p-6 border border-gray-200 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
-          >
-            <div class="space-y-4">
-              <!-- Reviewer Header -->
-              <div class="flex items-center gap-3">
+          <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template v-for="(img, idx) in customerPhotos" :key="idx">
+              <div
+                v-if="!failedImages[`gallery-${idx}`]"
+                class="group relative aspect-4/3 overflow-hidden rounded-md bg-stone-100 border border-stone-200 shadow-2xs"
+              >
                 <img
-                  :src="rev.ProfilePicture"
-                  :alt="rev.Name"
-                  class="w-12 h-12 rounded-full object-cover border border-rose-100"
+                  :src="img.url"
+                  :alt="`Photo shared by ${img.author} in a Google review`"
+                  width="400"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  @error="handleImageError(`gallery-${idx}`)"
                 />
-                <div>
-                  <h4 class="font-bold text-gray-900 text-sm sm:text-base">{{ rev.Name }}</h4>
-                  <span class="text-xs text-gray-500">{{ rev.When }} • via {{ rev.source }}</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span class="text-xs text-white font-medium">Shared by {{ img.author }}</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us Section -->
+      <section id="why-us" class="py-16 sm:py-24 bg-stone-50 border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Client Feedback Highlights</h2>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2">
+              Why Guests Recommend Our Lounge
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div
+              v-for="(point, idx) in whyUsPoints"
+              :key="idx"
+              class="bg-white p-6 rounded-md border border-stone-200 shadow-2xs space-y-4"
+            >
+              <div class="flex items-center gap-3">
+                <span class="size-8 rounded-full bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center font-bold text-sm shrink-0">
+                  {{ idx + 1 }}
+                </span>
+                <h3 class="text-base font-bold text-stone-900">{{ point.title }}</h3>
+              </div>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                {{ point.detail }}
+              </p>
+              <blockquote class="p-3 bg-stone-50 rounded-xs border-l-2 border-(--brand) text-xs italic text-stone-600">
+                "{{ point.quote }}"
+                <cite class="block not-italic text-stone-400 font-medium mt-1">— {{ point.author }} (Google Review)</cite>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews Section -->
+      <section id="reviews" class="py-16 sm:py-24 bg-white border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Review Stats Summary -->
+            <div class="lg:col-span-4 space-y-6">
+              <div>
+                <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Selected Customer Reviews</h2>
+                <p class="text-2xl font-serif font-bold text-stone-900 mt-1">Verified Ratings</p>
+              </div>
+
+              <div class="p-6 bg-stone-50 rounded-md border border-stone-200 text-center sm:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <div class="text-5xl font-extrabold text-stone-900 font-serif">{{ business.review_rating }}</div>
+                  <div>
+                    <div class="flex text-amber-400" aria-label="4.8 out of 5 stars">
+                      <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="size-5 fill-amber-400" aria-hidden="true" />
+                    </div>
+                    <p class="text-xs text-stone-500 mt-1">Based on {{ business.review_count }} Google reviews</p>
+                  </div>
+                </div>
+
+                <!-- Star breakdown -->
+                <div class="mt-6 space-y-2">
+                  <div v-for="item in ratingsCounts" :key="item.stars" class="flex items-center text-xs gap-2">
+                    <span class="w-12 text-stone-600 font-medium shrink-0">{{ item.stars }} stars</span>
+                    <div class="grow h-2 bg-stone-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-amber-400 rounded-full" :style="{ width: `${item.pct}%` }"></div>
+                    </div>
+                    <span class="w-8 text-right text-stone-400 shrink-0">{{ item.count }}</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- Rating Stars -->
-              <div class="flex text-amber-400">
-                <UIcon
-                  v-for="star in rev.Rating"
-                  :key="star"
-                  name="i-lucide-star"
-                  class="w-4 h-4 fill-current"
-                />
+              <div class="text-xs text-stone-500 space-y-2">
+                <p>Showing original reviews left by clients on Google Maps.</p>
+                <a
+                  :href="business.link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center text-xs font-semibold text-(--brand-ink) hover:underline gap-1"
+                >
+                  <span>Read all reviews on Google Maps</span>
+                  <UIcon name="i-lucide-arrow-right" class="size-3" aria-hidden="true" />
+                </a>
               </div>
-
-              <!-- Review Text -->
-              <p class="text-gray-700 text-sm leading-relaxed italic">
-                "{{ rev.text_original || rev.Description }}"
-              </p>
             </div>
 
-            <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-              <span class="flex items-center gap-1 text-rose-700 font-medium">
-                <UIcon name="i-lucide-check-circle" class="w-3.5 h-3.5" /> Verified Customer
-              </span>
+            <!-- Review Cards List -->
+            <div class="lg:col-span-8 space-y-6">
+              <div
+                v-for="(rev, idx) in business.user_reviews"
+                :key="idx"
+                class="p-6 rounded-md bg-white border border-stone-200 shadow-2xs space-y-4"
+              >
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <img
+                      v-if="rev.ProfilePicture && !failedImages[`avatar-${idx}`]"
+                      :src="rev.ProfilePicture"
+                      :alt="`${rev.Name}'s profile photo`"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      class="size-10 rounded-full object-cover bg-stone-100"
+                      @error="handleImageError(`avatar-${idx}`)"
+                    />
+                    <div v-else class="size-10 rounded-full bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center font-bold text-sm">
+                      {{ rev.Name.charAt(0) }}
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-stone-900">{{ rev.Name }}</h3>
+                      <p class="text-xs text-stone-400">{{ formatDate(rev.published_at) }}</p>
+                    </div>
+                  </div>
+                  <div class="flex text-amber-400" :aria-label="`Rating: ${rev.Rating} out of 5`">
+                    <UIcon v-for="s in rev.Rating" :key="s" name="i-lucide-star" class="size-4 fill-amber-400" aria-hidden="true" />
+                  </div>
+                </div>
+
+                <p
+                  class="text-sm text-stone-700 leading-relaxed whitespace-pre-line"
+                  :class="{ 'line-clamp-3': !expandedReviews[idx] }"
+                >
+                  {{ rev.text_original || rev.Description }}
+                </p>
+
+                <button
+                  v-if="(rev.text_original || rev.Description).length > 180"
+                  type="button"
+                  class="text-xs font-semibold text-(--brand-ink) hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand)"
+                  @click="toggleReviewExpand(idx)"
+                >
+                  {{ expandedReviews[idx] ? 'Show less' : 'Read full review' }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- Opening Hours Section -->
-    <section id="hours" class="py-16 sm:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div class="lg:col-span-5 space-y-6">
-            <span class="text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-50 px-3 py-1 rounded-full">
-              Hours of Operation
-            </span>
-
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900">
-              We are Open Every Day of the Week
-            </h2>
-
-            <p class="text-gray-600 text-base leading-relaxed">
-              We operate standard daily salon hours to accommodate your busy schedule. Walk-ins and advance appointments are warmly welcomed!
-            </p>
-
-            <div class="p-6 bg-rose-50 rounded-2xl border border-rose-100 space-y-3">
-              <div class="flex items-center gap-3 text-rose-900 font-bold">
-                <UIcon name="i-lucide-clock" class="w-6 h-6 text-rose-600" />
-                <span>Daily Schedule: 11:00 AM – 9:00 PM</span>
-              </div>
-              <p class="text-xs text-gray-600">
-                Timezone: {{ businessData.timezone }} (Asia/Karachi).
-              </p>
-            </div>
+      <!-- Opening Hours Section -->
+      <section id="hours" class="py-16 sm:py-24 bg-stone-50 border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Operating Schedule</h2>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2">Opening Hours</p>
+            <p class="text-sm text-stone-600 mt-1">Open 7 days a week for client convenience</p>
           </div>
 
-          <div class="lg:col-span-7">
-            <div class="bg-gray-50 rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-3">
-              <h3 class="font-serif font-bold text-xl text-gray-900 mb-4 pb-2 border-b border-gray-200 flex items-center justify-between">
-                <span>Weekly Schedule</span>
-                <span class="text-xs font-normal text-rose-700 bg-rose-100 px-3 py-1 rounded-full">Open Daily</span>
-              </h3>
-
-              <div
-                v-for="(time, day) in businessData.open_hours"
-                :key="day"
-                class="flex items-center justify-between py-2.5 px-4 rounded-xl transition-colors"
-                :class="currentDayName === day ? 'bg-rose-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100'"
+          <div class="mt-10 bg-white rounded-md border border-stone-200 shadow-xs overflow-hidden">
+            <ul class="divide-y divide-stone-100">
+              <li
+                v-for="item in hoursList"
+                :key="item.day"
+                class="px-6 py-4 flex items-center justify-between text-sm transition-colors"
+                :class="item.isToday ? 'bg-(--brand-soft) font-medium text-(--brand-ink)' : 'text-stone-700'"
               >
                 <div class="flex items-center gap-2">
-                  <span>{{ day }}</span>
-                  <span v-if="currentDayName === day" class="text-xs bg-white/20 text-white px-2 py-0.5 rounded-md font-semibold">Today</span>
+                  <span class="w-24 font-semibold">{{ item.day }}</span>
+                  <span
+                    v-if="item.isToday"
+                    class="px-2 py-0.5 text-xs rounded-full bg-(--brand) text-white font-normal"
+                  >
+                    Today
+                  </span>
                 </div>
-                <span class="font-mono text-sm">{{ time[0] }}</span>
+                <span class="font-mono text-xs sm:text-sm">{{ item.hours }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit Us / Location Section -->
+      <section id="visit" class="py-16 sm:py-24 bg-white border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <h2 class="text-xs uppercase tracking-widest font-semibold text-(--brand-ink)">Location & Directions</h2>
+                <p class="text-2xl font-serif font-bold text-stone-900 mt-1">Visit Glamouron Beauty Lounge</p>
+              </div>
+
+              <div class="space-y-4 text-sm text-stone-600">
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-map-pin" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <strong class="block text-stone-900">Address</strong>
+                    <p class="mt-0.5 leading-relaxed">{{ fullAddressCleaned }}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-phone" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <strong class="block text-stone-900">Phone</strong>
+                    <a :href="phoneTelLink" class="text-(--brand-ink) hover:underline">{{ business.phone }}</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-clock" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <strong class="block text-stone-900">Hours</strong>
+                    <p>Monday – Sunday: 11:00 AM – 9:00 PM</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <a
+                  :href="directionsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors"
+                >
+                  <UIcon name="i-lucide-navigation" class="size-4 mr-2" aria-hidden="true" />
+                  Get Google Maps Directions
+                </a>
+              </div>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div class="lg:col-span-7 bg-stone-100 rounded-md border border-stone-200 overflow-hidden aspect-16/10 sm:aspect-16/9 relative">
+              <iframe
+                v-if="mapEmbedUrl"
+                :src="mapEmbedUrl"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                :title="`Map showing ${business.title}`"
+                class="w-full h-full"
+              ></iframe>
+              <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-stone-500">
+                <UIcon name="i-lucide-map-pin" class="size-8 text-stone-400 mb-2" aria-hidden="true" />
+                <p class="text-sm font-medium">{{ fullAddressCleaned }}</p>
+                <a
+                  :href="business.link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 text-xs text-(--brand-ink) underline font-semibold"
+                >
+                  View on Google Maps
+                </a>
               </div>
             </div>
           </div>
-
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Location & Directions -->
-    <section id="location" class="py-16 sm:py-24 bg-gray-50/60 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span class="text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
-            Find Our Lounge
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900">
-            Convenient Location in H-13, Islamabad
+      <!-- Contact Banner -->
+      <section id="contact" class="py-16 sm:py-20 bg-(--brand-soft) border-b border-stone-200 scroll-mt-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+            Ready to Visit {{ business.title }}?
           </h2>
-          <p class="text-gray-600 text-base">
-            Easily accessible on Main NUST Road right on the ground floor of Islamabad Comforts building.
+          <p class="text-base text-stone-600 max-w-xl mx-auto">
+            Call us directly for appointments, special student deals, and haircut or makeup inquiries.
           </p>
-        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          <!-- Address & Info Card -->
-          <div class="lg:col-span-5 bg-white rounded-3xl p-8 border border-gray-200 shadow-xs flex flex-col justify-between space-y-6">
-            
-            <div class="space-y-6">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <UIcon name="i-lucide-map-pin" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Salon Address</h4>
-                  <p class="text-sm text-gray-600 leading-relaxed mt-1">
-                    {{ businessData.address }}
-                  </p>
-                  <p class="text-xs text-rose-700 font-semibold mt-1">Plus Code: {{ businessData.plus_code }}</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <UIcon name="i-lucide-phone" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Call &amp; WhatsApp</h4>
-                  <a :href="phoneTelUrl" class="text-sm font-semibold text-rose-700 hover:underline block mt-1">
-                    {{ formattedPhone }}
-                  </a>
-                  <p class="text-xs text-gray-500">Call for bookings &amp; inquiries</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <UIcon name="i-lucide-user" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-base">Management</h4>
-                  <p class="text-sm text-gray-600 mt-1">Yusra (Owner)</p>
-                  <a :href="businessData.owner.link" target="_blank" rel="noopener" class="text-xs text-rose-700 hover:underline">
-                    View Google Profile
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-6 border-t border-gray-100">
-              <a
-                :href="directionsUrl"
-                target="_blank"
-                rel="noopener"
-                class="flex items-center justify-center gap-2 w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-colors"
-              >
-                <UIcon name="i-lucide-navigation" class="w-5 h-5" />
-                <span>Open Google Maps Directions</span>
-              </a>
-            </div>
-
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <a
+              :href="phoneTelLink"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-medium text-white bg-(--brand) hover:bg-(--brand-dark) rounded-sm shadow-xs transition-colors"
+            >
+              <UIcon name="i-lucide-phone" class="size-5 mr-2" aria-hidden="true" />
+              Call {{ business.phone }}
+            </a>
+            <a
+              :href="directionsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-medium text-stone-800 bg-white hover:bg-stone-50 border border-stone-200 rounded-sm shadow-2xs transition-colors"
+            >
+              <UIcon name="i-lucide-map-pin" class="size-5 mr-2 text-stone-500" aria-hidden="true" />
+              Directions to Lounge
+            </a>
           </div>
-
-          <!-- Map Preview Container -->
-          <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-xs min-h-[350px] relative">
-            <iframe
-              title="Glamouron Beauty Lounge Location Map"
-              width="100%"
-              height="100%"
-              style="border:0; min-height: 380px;"
-              loading="lazy"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"
-              :src="`https://maps.google.com/maps?q=${businessData.latitude},${businessData.longitude}&hl=en&z=16&output=embed`"
-            ></iframe>
-          </div>
-
         </div>
-
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 pt-16 pb-12">
+    <footer class="bg-stone-900 text-stone-300 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-gray-800">
-          
-          <div class="md:col-span-5 space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center font-serif text-xl font-bold">
-                G
-              </div>
-              <span class="font-serif text-xl font-bold text-white tracking-tight">
-                Glamouron Beauty Lounge
-              </span>
-            </div>
-            <p class="text-gray-400 text-sm leading-relaxed max-w-md">
-              Islamabad’s preferred salon for professional hair styling, makeup, manicures, pedicures, and student beauty packages in H-13.
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-stone-800">
+          <div class="space-y-3">
+            <span class="text-lg font-serif font-bold text-white block">{{ business.title }}</span>
+            <p class="text-xs text-stone-400 leading-relaxed">
+              Beauty salon located in Islamabad Comforts, Main NUST Road, H-13 Islamabad. Rated 4.8 stars on Google.
             </p>
-            <div class="flex items-center gap-2 text-xs text-amber-400">
-              <UIcon name="i-lucide-star" class="w-4 h-4 fill-current" />
-              <span class="font-bold text-white">4.8 Rating</span>
-              <span class="text-gray-400">({{ businessData.review_count }} Reviews)</span>
-            </div>
           </div>
 
-          <div class="md:col-span-3 space-y-3">
-            <h4 class="font-bold text-white text-sm tracking-wider uppercase">Quick Links</h4>
-            <ul class="space-y-2 text-sm">
-              <li><a href="#about" class="hover:text-rose-400 transition-colors">About Us</a></li>
-              <li><a href="#services" class="hover:text-rose-400 transition-colors">Salon Services</a></li>
-              <li><a href="#gallery" class="hover:text-rose-400 transition-colors">Client Gallery</a></li>
-              <li><a href="#reviews" class="hover:text-rose-400 transition-colors">Google Reviews</a></li>
-              <li><a href="#hours" class="hover:text-rose-400 transition-colors">Opening Hours</a></li>
-              <li><a href="#location" class="hover:text-rose-400 transition-colors">Map &amp; Location</a></li>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-400 block mb-3">Navigation</span>
+            <ul class="space-y-2 text-xs">
+              <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+              <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+              <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+              <li><a href="#why-us" class="hover:text-white transition-colors">Why Choose Us</a></li>
+              <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+              <li><a href="#hours" class="hover:text-white transition-colors">Hours</a></li>
+              <li><a href="#visit" class="hover:text-white transition-colors">Location</a></li>
             </ul>
           </div>
 
-          <div class="md:col-span-4 space-y-3">
-            <h4 class="font-bold text-white text-sm tracking-wider uppercase">Contact Salon</h4>
-            <p class="text-sm text-gray-400">
-              Ground Floor, Islamabad Comforts, Main NUST Road, H-13 Islamabad, Pakistan
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-400 block mb-3">Operating Hours</span>
+            <p class="text-xs text-stone-400 leading-relaxed">
+              Monday – Sunday<br />
+              11:00 AM – 9:00 PM
             </p>
-            <div class="pt-2">
-              <a :href="phoneTelUrl" class="inline-flex items-center gap-2 text-rose-400 font-bold hover:underline">
-                <UIcon name="i-lucide-phone" class="w-4 h-4" />
-                <span>{{ formattedPhone }}</span>
-              </a>
-            </div>
-            <p class="text-xs text-gray-500">Hours: 11:00 AM – 9:00 PM Daily</p>
           </div>
 
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-400 block mb-3">Contact & Location</span>
+            <p class="text-xs text-stone-400 leading-relaxed">
+              {{ fullAddressCleaned }}
+            </p>
+            <p class="text-xs text-stone-300 mt-2 font-medium">
+              Phone: <a :href="phoneTelLink" class="hover:underline">{{ business.phone }}</a>
+            </p>
+          </div>
         </div>
 
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-          <p>© {{ new Date().getFullYear() }} Glamouron Beauty Lounge By Yusra. All Rights Reserved.</p>
-          <p>Designed for Excellence in Islamabad, Pakistan</p>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+          <p>© {{ new Date().getFullYear() }} {{ business.title }}. All rights reserved.</p>
+          <a
+            :href="business.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-stone-400 transition-colors"
+          >
+            View Google Maps Listing
+          </a>
         </div>
-
       </div>
     </footer>
   </div>
